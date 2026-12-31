@@ -13,7 +13,7 @@ PUBLICACIÓN EN NETLIFY
 5. Espere a que el nuevo deploy termine y revise el sitio desde el teléfono.
 
 Nota: el formulario de solicitud de estudio bíblico sigue configurado para Netlify Forms. Revise en Netlify que la detección de formularios esté habilitada y pruebe un envío desde el sitio publicado.
-
+Repositorio conectado con Cloudflare para la administración del sitio web.
 
 ACTUALIZACIÓN DE PORTADA Y MENÚ 11
 - La fotografía proporcionada por la congregación se usa ahora como imagen principal de inicio.
