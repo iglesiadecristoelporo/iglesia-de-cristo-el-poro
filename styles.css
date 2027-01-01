@@ -60,3 +60,53 @@
 .activity-contact{max-width:1080px;margin:1.5rem auto 0;padding:1.4rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:#102b51;color:#fff;border-radius:16px}
 .activity-contact p{margin:0;line-height:1.65}.activity-contact strong{color:#e7ca8c}
 @media(max-width:760px){.activity-grid{grid-template-columns:1fr}.activity-card{min-height:0}.activity-contact{align-items:stretch;flex-direction:column}.activity-contact .gold-button{justify-content:center}}
+/* Botones flotantes de contacto y ubicación */
+.whatsapp-float,
+.maps-float {
+  position: fixed;
+  right: 18px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border-radius: 40px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0,0,0,.22);
+}
+
+.whatsapp-float {
+  bottom: 20px;
+  background: #16834b;
+}
+
+.maps-float {
+  bottom: 82px;
+  background: #173b68;
+}
+
+.whatsapp-float span:first-child,
+.maps-float span:first-child {
+  font-size: 19px;
+}
+
+@media (max-width: 480px) {
+  .whatsapp-float,
+  .maps-float {
+    right: 12px;
+    font-size: 11px;
+    padding: 12px 15px;
+  }
+
+  .whatsapp-float {
+    bottom: 15px;
+  }
+
+  .maps-float {
+    bottom: 70px;
+  }
+}
