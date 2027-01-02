@@ -1,0 +1,65 @@
+name: Validate Worker configuration
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'worker.js'
+      - 'wrangler.jsonc'
+      - '.assetsignore'
+      - '.github/workflows/validate-worker.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Validate Wrangler configuration without deploying
+        run: npx --yes wrangler@4 deploy --dry-run
+
+      - name: Test public and administrative routes locally
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 dev --local --ip 127.0.0.1 --port 8787 > /tmp/wrangler-dev.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+
+          ready=0
+          for attempt in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:8787/ -o /tmp/home.html; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$ready" -ne 1 ]; then
+            cat /tmp/wrangler-dev.log
+            echo "Worker local server did not become ready."
+            exit 1
+          fi
+
+          grep -q 'Iglesia de Cristo' /tmp/home.html
+
+          admin_status=$(curl --silent --output /tmp/admin.txt --write-out '%{http_code}' http://127.0.0.1:8787/admin)
+          test "$admin_status" = "404"
+          grep -q 'Panel administrativo en preparación' /tmp/admin.txt
+
+          api_status=$(curl --silent --output /tmp/api-admin.json --write-out '%{http_code}' http://127.0.0.1:8787/api/admin)
+          test "$api_status" = "404"
+          grep -q 'Servicio administrativo en preparación' /tmp/api-admin.json
+
+          echo "Public home route returned the church site."
+          echo "Admin page and admin API both remain closed with HTTP 404."
