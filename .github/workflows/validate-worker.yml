@@ -9,6 +9,9 @@ on:
       - 'wrangler.jsonc'
       - '.assetsignore'
       - '.github/workflows/validate-worker.yml'
+      - 'auth/**'
+      - 'tests/**'
+      - 'migrations/**'
 
 permissions:
   contents: read
@@ -24,6 +27,9 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 22
+
+      - name: Run TOTP unit tests
+        run: node --test tests/*.test.js
 
       - name: Validate Wrangler configuration without deploying
         run: npx --yes wrangler@4 deploy --dry-run
