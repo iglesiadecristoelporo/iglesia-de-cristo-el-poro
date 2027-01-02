@@ -1,3 +1,6 @@
 worker.js
 wrangler.jsonc
 .assetsignore
+.github/
+README.md
+LEEME.txt
