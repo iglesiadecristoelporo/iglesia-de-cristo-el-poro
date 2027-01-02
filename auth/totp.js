@@ -18,14 +18,13 @@ export function base32Encode(bytes) {
 
 export function base32Decode(input) {
   if (typeof input !== "string") throw new Error("Secreto Base32 inválido");
-  const normalized = input.toUpperCase().replace(/=+$/g, "").replace(/\\s/g, "");
+  const normalized = input.toUpperCase().replace(/=+$/g, "").replace(/\s/g, "");
   if (!normalized || !/^[A-Z2-7]+$/.test(normalized)) {
     throw new Error("Secreto Base32 inválido");
   }
   if (![0, 2, 4, 5, 7].includes(normalized.length % 8)) {
     throw new Error("Longitud Base32 inválida");
   }
-
   let bits = 0;
   let value = 0;
   const output = [];
@@ -77,7 +76,10 @@ export async function generateTotp(secret, timestamp = Date.now(), options = {})
 
 export async function verifyTotp(secret, token, timestamp = Date.now(), options = {}) {
   const { window = 1, period = 30, digits = 6, algorithm = "SHA-1" } = options;
-  if (typeof token !== "string" || !new RegExp("^\\\\d{" + digits + "}$").test(token)) return null;
+  if (!Number.isInteger(digits) || ![6, 8].includes(digits)) {
+    throw new Error("Cantidad de dígitos TOTP inválida");
+  }
+  if (typeof token !== "string" || !new RegExp("^\\d{" + digits + "}$").test(token)) return null;
   if (!Number.isInteger(window) || window < 0 || window > 2) {
     throw new Error("Ventana de verificación TOTP inválida");
   }
