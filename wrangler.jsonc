@@ -1,5 +1,5 @@
 {
-  "$schema": "https://schema渡.cloudflare.com/wrangler/config-schema.json",
+  "$schema": "https://schema.cloudflare.com/wrangler/config-schema.json",
   "name": "rapid-dust-a281",
   "main": "worker.js",
   "compatibility_date": "2027-01-02",
