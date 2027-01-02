@@ -12,5 +12,13 @@
       "/api/admin",
       "/api/admin/*"
     ]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "iglesia-elporo-admin",
+      "database_id": "96536f56-9f9e-40d3-81f0-4076380f0f7c",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
