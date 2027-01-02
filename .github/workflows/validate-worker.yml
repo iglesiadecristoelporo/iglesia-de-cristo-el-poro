@@ -1,0 +1,29 @@
+name: Validate Worker configuration
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'worker.js'
+      - 'wrangler.jsonc'
+      - '.assetsignore'
+      - '.github/workflows/validate-worker.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate Wrangler configuration without deploying
+        run: npx --yes wrangler@4 deploy --dry-run
