@@ -37,7 +37,10 @@ function fakeDb() {
           return { success: true };
         },
         async first() {
-          return rows.get(values[0]) ?? null;
+          const row = rows.get(values[0]) ?? null;
+          if (!row) return null;
+          if (sql.includes("expires_at > ?") && !(row.expires_at > values[1])) return null;
+          return row;
         }
       };
     }
