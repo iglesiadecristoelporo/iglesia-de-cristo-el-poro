@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "rapid-dust-a281",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/admin",
+      "/admin/*",
+      "/api/admin",
+      "/api/admin/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "iglesia-elporo-admin",
+      "database_id": "96536f56-9f9e-40d3-81f0-4076380f0f7c",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
